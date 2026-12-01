@@ -11,7 +11,7 @@ class Dec02 implements Solver
     private function getRanges(string $input): array
     {
         return array_map(
-            fn (string $range): array => array_map('intval', explode('-', $range)),
+            fn (string $range): array => array_map(intval(...), explode('-', $range)),
             explode(',', $input),
         );
     }

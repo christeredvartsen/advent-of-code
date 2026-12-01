@@ -8,7 +8,7 @@ class Dec02 implements Solver
     private function parseInput(string $input): array
     {
         return array_map(
-            fn (string $line): array => array_map('intval', preg_split('/\s+/', $line)),
+            fn (string $line): array => array_map(intval(...), preg_split('/\s+/', $line)),
             explode(PHP_EOL, $input),
         );
     }

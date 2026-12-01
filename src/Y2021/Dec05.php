@@ -14,7 +14,7 @@ class Dec05 implements Solver
                 throw new InvalidArgumentException('Unknown line format: ' . $line);
             }
             unset($match[0], $match[1], $match[2], $match[3], $match[4]);
-            return array_map('intval', $match);
+            return array_map(intval(...), $match);
         }, explode(PHP_EOL, trim($input)));
     }
 

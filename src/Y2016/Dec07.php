@@ -43,7 +43,7 @@ class Dec07 implements Solver
             $supernets = implode(',', array_values(array_filter(preg_split('/\[[a-z]+\]/', $line))));
 
             foreach ($abas as $aba) {
-                if (false !== strpos($supernets, $aba)) {
+                if (str_contains($supernets, $aba)) {
                     ++$ssl;
                     continue 2;
                 }

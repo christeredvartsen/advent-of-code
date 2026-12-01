@@ -82,8 +82,8 @@ class Solve extends Command
 
             $output->write(sprintf('Part %d: ', $part));
 
-            if (false !== strpos((string) $result, PHP_EOL)) {
-                $longestLine = max(array_map(fn (string $line): int => strlen($line), explode(PHP_EOL, $result)));
+            if (str_contains((string) $result, PHP_EOL)) {
+                $longestLine = max(array_map(strlen(...), explode(PHP_EOL, $result)));
                 $separator = PHP_EOL . str_repeat('-', $longestLine) . PHP_EOL;
 
                 $output->writeln(

@@ -77,7 +77,7 @@ class Dec10 implements Solver
     {
         $sum = 0;
         $scores = array_map(
-            fn (array $line): array => $this->getLineScore($line),
+            $this->getLineScore(...),
             $this->parseInput($input),
         );
 
@@ -96,7 +96,7 @@ class Dec10 implements Solver
             fn (array $score): int => $score[0],
             array_filter(
                 array_map(
-                    fn (array $line): array => $this->getLineScore($line),
+                    $this->getLineScore(...),
                     $this->parseInput($input),
                 ),
                 fn (array $line): bool => !$line[1],

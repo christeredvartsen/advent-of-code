@@ -102,20 +102,19 @@ class Dec08 implements Solver
 
     private function getDigit(string $signal): int
     {
-        switch ($signal) {
-            case 'abcefg': return 0;
-            case 'cf': return 1;
-            case 'acdeg': return 2;
-            case 'acdfg': return 3;
-            case 'bcdf': return 4;
-            case 'abdfg': return 5;
-            case 'abdefg': return 6;
-            case 'acf': return 7;
-            case 'abcdefg': return 8;
-            case 'abcdfg': return 9;
-        }
-
-        throw new InvalidArgumentException('Invalid signal: ' . $signal);
+        return match ($signal) {
+            'abcefg' => 0,
+            'cf' => 1,
+            'acdeg' => 2,
+            'acdfg' => 3,
+            'bcdf' => 4,
+            'abdfg' => 5,
+            'abdefg' => 6,
+            'acf' => 7,
+            'abcdefg' => 8,
+            'abcdfg' => 9,
+            default => throw new InvalidArgumentException('Invalid signal: ' . $signal),
+        };
     }
 
     public function solvePart1(string $input)

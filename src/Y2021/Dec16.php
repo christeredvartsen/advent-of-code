@@ -123,18 +123,18 @@ class Dec16 implements Solver
             return $packet['value'];
         }
 
-        $values = array_map([$this, 'getPacketValue'], $packet['subPackets']);
+        $values = array_map($this->getPacketValue(...), $packet['subPackets']);
 
-        switch ($id) {
-            case self::TYPE_SUM: return array_sum($values);
-            case self::TYPE_PRODUCT: return array_product($values);
-            case self::TYPE_MIN: return min($values);
-            case self::TYPE_MAX: return max($values);
-            case self::TYPE_GT: return (int) ($values[0] > $values[1]);
-            case self::TYPE_LT: return (int) ($values[0] < $values[1]);
-            case self::TYPE_EQ: return (int) ($values[0] === $values[1]);
-            default: throw new InvalidArgumentException('Invalid type ID');
-        }
+        return match ($id) {
+            self::TYPE_SUM => array_sum($values),
+            self::TYPE_PRODUCT => array_product($values),
+            self::TYPE_MIN => min($values),
+            self::TYPE_MAX => max($values),
+            self::TYPE_GT => (int) ($values[0] > $values[1]),
+            self::TYPE_LT => (int) ($values[0] < $values[1]),
+            self::TYPE_EQ => (int) ($values[0] === $values[1]),
+            default => throw new InvalidArgumentException('Invalid type ID'),
+        };
     }
 
     public function solvePart1(string $input)

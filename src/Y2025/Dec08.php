@@ -18,7 +18,7 @@ class Dec08 implements Solver
     public function solve(string $input)
     {
         $boxes = array_map(
-            fn (string $line): array => array_map('intval', explode(',', $line)),
+            fn (string $line): array => array_map(intval(...), explode(',', $line)),
             stringToStrings($input),
         );
         $numBoxes = count($boxes);

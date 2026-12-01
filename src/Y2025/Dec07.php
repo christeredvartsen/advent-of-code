@@ -9,7 +9,7 @@ class Dec07 implements Solver
 {
     private function traverse(string $input): array
     {
-        $grid = array_map('str_split', stringToStrings($input));
+        $grid = array_map(str_split(...), stringToStrings($input));
         $beams = array_fill(0, count($grid[0]), 0);
         $beams[array_search('S', $grid[0])] = 1;
         $splitters = 0;

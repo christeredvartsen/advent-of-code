@@ -12,8 +12,8 @@ class Dec06 implements Solver
         $lines = stringToStrings($input);
         return array_map(
             fn (string $time, string $record): array => [(int) $time, (int) $record],
-            array_filter(preg_split('/\s+/', $lines[0]), 'is_numeric'),
-            array_filter(preg_split('/\s+/', $lines[1]), 'is_numeric'),
+            array_filter(preg_split('/\s+/', $lines[0]), is_numeric(...)),
+            array_filter(preg_split('/\s+/', $lines[1]), is_numeric(...)),
         );
     }
 

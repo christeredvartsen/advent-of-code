@@ -7,9 +7,9 @@ use function AoC\stringToStrings;
 
 class Dec02 implements Solver
 {
-    private const FORWARD = 'forward';
-    private const UP      = 'up';
-    private const DOWN    = 'down';
+    private const string FORWARD = 'forward';
+    private const string UP      = 'up';
+    private const string DOWN    = 'down';
 
     private function parseInstruction(string $instruction): array
     {

@@ -28,7 +28,7 @@ class Dec04 implements Solver
     public function solvePart2(string $input)
     {
         $points = array_map(
-            fn (string $card): int => $this->getCardPoints($card),
+            $this->getCardPoints(...),
             stringToStrings($input),
         );
         $numCards = count($points);

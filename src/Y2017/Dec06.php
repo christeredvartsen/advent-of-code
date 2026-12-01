@@ -7,7 +7,7 @@ class Dec06 implements Solver
 {
     private function parseInput(string $input): array
     {
-        return array_map('intval', preg_split('/\s+/', $input));
+        return array_map(intval(...), preg_split('/\s+/', $input));
     }
 
     private function loop(array $banks): array

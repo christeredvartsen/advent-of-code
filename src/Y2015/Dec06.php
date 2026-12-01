@@ -13,7 +13,7 @@ class Dec06 implements Solver
     {
         return array_map(function (string $instruction): array {
             preg_match('/(turn on|turn off|toggle) (?:(\d+),(\d+)) through (?:(\d+),(\d+))/', $instruction, $matches);
-            return [$matches[1], ...array_map('intval', array_slice($matches, 2))];
+            return [$matches[1], ...array_map(intval(...), array_slice($matches, 2))];
         }, explode(PHP_EOL, $instructions));
     }
 
@@ -25,7 +25,7 @@ class Dec06 implements Solver
             for ($y = $y1; $y <= $y2; $y++) {
                 for ($x = $x1; $x <= $x2; $x++) {
                     $pos = $y . ',' . $x;
-                    $existing = isset($grid[$pos]) ? $grid[$pos] : 0;
+                    $existing = $grid[$pos] ?? 0;
                     $grid[$pos] = $knob($instruction, $existing);
                 }
             }

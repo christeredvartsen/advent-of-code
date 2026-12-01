@@ -37,7 +37,7 @@ class Dec03 implements Solver
 
     private function flip(string $bin): string
     {
-        return implode(array_map(
+        return implode('', array_map(
             fn (string $b): int => '0' === $b ? 1 : 0,
             str_split($bin),
         ));

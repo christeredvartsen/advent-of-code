@@ -12,13 +12,9 @@ class Dec09 implements Solver
         foreach (explode(PHP_EOL, $input) as $travel) {
             [$from,,$to,,$distance] = explode(' ', $travel);
 
-            if (!isset($connections[$from])) {
-                $connections[$from] = [];
-            }
+            $connections[$from] ??= [];
 
-            if (!isset($connections[$to])) {
-                $connections[$to] = [];
-            }
+            $connections[$to] ??= [];
 
             $connections[$from][$to] = (int) $distance;
             $connections[$to][$from] = (int) $distance;

@@ -7,7 +7,7 @@ class Dec06 implements Solver
 {
     private function getMessage(string $input, string $sort): string
     {
-        $lines = array_map('str_split', explode(PHP_EOL, $input));
+        $lines = array_map(str_split(...), explode(PHP_EOL, $input));
         $message = '';
 
         for ($i = 0; $i < count($lines[0]); $i++) {

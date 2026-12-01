@@ -10,7 +10,7 @@ class Dec04 implements Solver
     public function grid(string $input): array
     {
         $grid = array_map(
-            fn (string $line): array => str_split($line),
+            str_split(...),
             stringToStrings($input),
         );
         return [$grid, count($grid), count($grid[0])];

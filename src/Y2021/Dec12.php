@@ -8,19 +8,15 @@ class Dec12 implements Solver
 {
     private function parseInput(string $input): array
     {
-        $connections = array_map('trim', explode(PHP_EOL, trim($input)));
+        $connections = array_map(trim(...), explode(PHP_EOL, trim($input)));
         $caves = [];
 
         foreach ($connections as $connection) {
             [$from, $to] = explode('-', $connection);
 
-            if (!isset($caves[$from])) {
-                $caves[$from] = new Cave($from);
-            }
+            $caves[$from] ??= new Cave($from);
 
-            if (!isset($caves[$to])) {
-                $caves[$to] = new Cave($to);
-            }
+            $caves[$to] ??= new Cave($to);
 
             if ('end' !== $from && 'start' !== $to) {
                 $caves[$from]->connections[] = $caves[$to];

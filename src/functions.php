@@ -10,7 +10,7 @@ use InvalidArgumentException;
  */
 function stringToInts(string $input): array
 {
-    return array_map('intval', stringToStrings($input));
+    return array_map(intval(...), stringToStrings($input));
 }
 
 /**
@@ -20,7 +20,7 @@ function stringToInts(string $input): array
  */
 function stringToStrings(string $input): array
 {
-    return array_map('trim', array_filter(explode(PHP_EOL, $input)));
+    return array_map(trim(...), array_filter(explode(PHP_EOL, $input)));
 }
 
 /**
@@ -115,7 +115,7 @@ function sortString(string $string, bool $reverse = false): string
         sort($letters);
     }
 
-    return implode($letters);
+    return implode('', $letters);
 }
 
 /**

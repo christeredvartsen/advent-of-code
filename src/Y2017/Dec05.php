@@ -7,7 +7,7 @@ class Dec05 implements Solver
 {
     private function parseInput(string $input): array
     {
-        return array_map('intval', explode(PHP_EOL, $input));
+        return array_map(intval(...), explode(PHP_EOL, $input));
     }
 
     private function run(array $jumps, callable $adjust): int

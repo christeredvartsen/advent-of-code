@@ -11,7 +11,7 @@ class Dec07 implements Solver
 {
     private function parseInput(string $input): array
     {
-        $values = array_map('intval', explode(',', $input));
+        $values = array_map(intval(...), explode(',', $input));
         sort($values);
         return $values;
     }

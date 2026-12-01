@@ -9,7 +9,7 @@ class Dec02 implements Solver
     {
         return array_map(
             function (string $packet): array {
-                $dimensions = array_map('intval', explode('x', trim($packet)));
+                $dimensions = array_map(intval(...), explode('x', trim($packet)));
                 sort($dimensions);
                 return $dimensions;
             },

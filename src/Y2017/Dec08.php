@@ -17,13 +17,9 @@ class Dec08 implements Solver
             $amount = (int) $amount;
             $value = (int) $value;
 
-            if (!isset($registers[$register])) {
-                $registers[$register] = 0;
-            }
+            $registers[$register] ??= 0;
 
-            if (!isset($registers[$check])) {
-                $registers[$check] = 0;
-            }
+            $registers[$check] ??= 0;
 
             $modify = match ($cond) {
                 '>'  => $registers[$check] > $value,

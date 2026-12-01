@@ -8,7 +8,7 @@ class Dec03 implements Solver
     private function parseInput(string $input): array
     {
         return array_map(
-            fn (string $line): array => array_map('intval', preg_split('/ +/', $line, 3, PREG_SPLIT_NO_EMPTY)),
+            fn (string $line): array => array_map(intval(...), preg_split('/ +/', $line, 3, PREG_SPLIT_NO_EMPTY)),
             explode(PHP_EOL, $input),
         );
     }
@@ -21,7 +21,7 @@ class Dec03 implements Solver
 
     public function solvePart1(string $input)
     {
-        return count(array_filter($this->parseInput($input), [$this, 'isValidTriangle']));
+        return count(array_filter($this->parseInput($input), $this->isValidTriangle(...)));
     }
 
     public function solvePart2(string $input)

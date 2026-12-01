@@ -17,11 +17,11 @@ class Input
         ));
         [$nums, $boards] = explode(PHP_EOL, $input, 2);
 
-        $this->nums = array_map('intval', explode(',', $nums));
+        $this->nums = array_map(intval(...), explode(',', $nums));
         $this->numNums = count($this->nums);
 
         $boardRows = array_map(
-            fn (string $nums): array => array_map('intval', explode(' ', trim($nums))),
+            fn (string $nums): array => array_map(intval(...), explode(' ', trim($nums))),
             explode(PHP_EOL, $boards),
         );
 

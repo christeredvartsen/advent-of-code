@@ -10,7 +10,7 @@ class Dec17 implements Solver
     private function parseInput(string $input): array
     {
         preg_match('/x=(-?\d+)..(-?\d+), y=(-?\d+)..(-?\d+)/', $input, $match);
-        return array_slice(array_map('intval', $match), 1);
+        return array_slice(array_map(intval(...), $match), 1);
     }
 
     private function getTargetHits(int $x1, int $x2, int $y1, int $y2): array

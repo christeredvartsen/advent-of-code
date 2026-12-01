@@ -12,7 +12,7 @@ class Dec05 implements Solver
         for ($i = 0; $i < PHP_INT_MAX; $i++) {
             $hash = md5($input . $i);
 
-            if ('00000' === substr($hash, 0, 5)) {
+            if (str_starts_with($hash, '00000')) {
                 $password .= $hash[5];
 
                 if (8 === strlen($password)) {
@@ -31,7 +31,7 @@ class Dec05 implements Solver
             $index = (int) $hash[5];
 
             if (
-                ('00000' !== substr($hash, 0, 5)) ||
+                (!str_starts_with($hash, '00000')) ||
                 !is_numeric($hash[5]) ||
                 (0 > $index || 7 < $index) ||
                 isset($password[$index])

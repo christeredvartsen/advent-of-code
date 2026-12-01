@@ -1,2 +1,5 @@
 [tools]
-php = "latest"
+php = "8.6.0"
+
+[settings]
+pin = true

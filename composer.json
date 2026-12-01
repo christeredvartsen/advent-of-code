@@ -19,6 +19,7 @@
     "friendsofphp/php-cs-fixer": "^3.95.32",
     "imbo/imbo-coding-standard": "^3.0.10",
     "phpunit/phpunit": "^13.4.8",
+    "rector/rector": "^2.9",
     "symfony/var-dumper": "^8.2"
   },
   "autoload": {
@@ -36,10 +37,12 @@
   },
   "scripts": {
     "test": "vendor/bin/phpunit",
-    "test:full": "@php -d memory_limit=512M vendor/bin/phpunit --group example --group actual-input",
+    "test:full": "vendor/bin/phpunit --group example --group actual-input",
     "test:coverage": "vendor/bin/phpunit --coverage-html build/coverage",
     "cs": "vendor/bin/php-cs-fixer check --diff --using-cache=no",
     "cs:fix": "vendor/bin/php-cs-fixer fix --diff --using-cache=no",
+    "rector": "vendor/bin/rector process --dry-run",
+    "rector:fix": "vendor/bin/rector process",
     "ci": [
       "@test",
       "@cs"

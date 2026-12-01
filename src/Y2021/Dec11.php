@@ -6,7 +6,7 @@ use RuntimeException;
 
 class Dec11 implements Solver
 {
-    private const NEIGHBOURS = [
+    private const array NEIGHBOURS = [
         [-1, -1], // above left
         [-1, 0],  // above
         [-1, 1],  // above right
@@ -20,7 +20,7 @@ class Dec11 implements Solver
     private function parseInput(string $input): array
     {
         return array_map(
-            fn (string $line): array => array_map('intval', str_split(trim($line))),
+            fn (string $line): array => array_map(intval(...), str_split(trim($line))),
             explode(PHP_EOL, trim($input)),
         );
     }

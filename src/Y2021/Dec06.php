@@ -28,7 +28,7 @@ class Dec06 implements Solver
     {
         $fish = [0, 0, 0, 0, 0, 0, 0, 0, 0];
 
-        foreach (array_map('intval', explode(',', trim($input))) as $age) {
+        foreach (array_map(intval(...), explode(',', trim($input))) as $age) {
             $fish[$age]++;
         }
 

@@ -8,13 +8,13 @@ class Dec13 implements Solver
     private function parseInput(string $input): array
     {
         [$dots, $folds] = explode(PHP_EOL . PHP_EOL, trim($input));
-        $dots = array_map('trim', explode(PHP_EOL, $dots));
-        $folds = array_map('trim', explode(PHP_EOL, $folds));
+        $dots = array_map(trim(...), explode(PHP_EOL, $dots));
+        $folds = array_map(trim(...), explode(PHP_EOL, $folds));
 
         $dots = array_combine(
             $dots,
             array_map(
-                fn (string $dot): array => array_map('intval', explode(',', $dot)),
+                fn (string $dot): array => array_map(intval(...), explode(',', $dot)),
                 $dots,
             ),
         );
