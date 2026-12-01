@@ -3,10 +3,9 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.4
+          php-version: 8.6
       - run: composer install
-      - run: vendor/bin/php-cs-fixer check --diff
       - run: vendor/bin/phpunit

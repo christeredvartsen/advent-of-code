@@ -8,4 +8,5 @@ $finder = (new Symfony\Component\Finder\Finder())
     ->exclude('vendor');
 
 return (new Imbo\CodingStandard\Config())
-    ->setFinder($finder);
+    ->setFinder($finder)
+    ->setUnsupportedPhpVersionAllowed(true);

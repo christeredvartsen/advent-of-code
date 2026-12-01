@@ -2,6 +2,7 @@
 namespace AoC;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Assert;
 
 trait UsesActualInput
 {
@@ -10,7 +11,7 @@ trait UsesActualInput
         try {
             return getInputFile($day, $year);
         } catch (InvalidArgumentException $exception) {
-            $this->markTestSkipped($exception->getMessage());
+            Assert::markTestSkipped($exception->getMessage());
         }
     }
 }

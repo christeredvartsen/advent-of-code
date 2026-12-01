@@ -2,6 +2,7 @@
 namespace AoC;
 
 use PHPUnit\Framework\Attributes\CoversFunction;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
@@ -13,6 +14,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversFunction('AoC\reverseTriangular')]
 #[CoversFunction('AoC\sortString')]
 #[CoversFunction('AoC\isBetween')]
+#[Group('example')]
 class FunctionsTest extends TestCase
 {
     #[TestWith([1, 1])]

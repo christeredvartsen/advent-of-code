@@ -1,14 +1,16 @@
 <?php declare(strict_types=1);
 namespace AoC\Y2021;
 
+use AoC\UsesActualInput;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
-
-use function AoC\getInputFile;
 
 #[CoversClass(Dec04::class)]
 class Dec04Test extends TestCase
 {
+    use UsesActualInput;
+
     private string $testInput = <<<TESTINPUT
         7,4,9,5,11,17,23,2,0,14,21,24,10,16,13,6,15,25,12,22,18,20,8,19,3,26,1
 
@@ -38,29 +40,39 @@ class Dec04Test extends TestCase
         $this->solver = new Dec04();
     }
 
+    #[Group('example')]
     public function testSolvePart1(): void
     {
         $this->assertSame(
             4512,
             $this->solver->solvePart1($this->testInput),
         );
+    }
 
+    #[Group('actual-input')]
+    public function testSolvePart1WithActualInput(): void
+    {
         $this->assertSame(
             58838,
-            $this->solver->solvePart1(getInputFile(4, 2021)),
+            $this->solver->solvePart1($this->getActualInput(4, 2021)),
         );
     }
 
+    #[Group('example')]
     public function testSolvePart2(): void
     {
         $this->assertSame(
             1924,
             $this->solver->solvePart2($this->testInput),
         );
+    }
 
+    #[Group('actual-input')]
+    public function testSolvePart2WithActualInput(): void
+    {
         $this->assertSame(
             6256,
-            $this->solver->solvePart2(getInputFile(4, 2021)),
+            $this->solver->solvePart2($this->getActualInput(4, 2021)),
         );
     }
 }
