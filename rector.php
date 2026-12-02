@@ -5,7 +5,7 @@ use Rector\Config\RectorConfig;
 return RectorConfig::configure()
     ->withPaths([__DIR__])
     ->withSkip([
-        __DIR__ . '/vendor',
-        __DIR__ . '/build',
+        __DIR__.'/vendor',
+        __DIR__.'/build',
     ])
     ->withPhpSets();

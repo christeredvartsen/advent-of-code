@@ -1,14 +1,19 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
+
+use function count;
+
+use const PHP_EOL;
 
 class Dec09 implements Solver
 {
     private function parseInput(string $input): array
     {
         return array_map(
-            fn (string $line): array => array_map(intval(...), str_split(trim($line))),
+            static fn (string $line): array => array_map(intval(...), str_split(trim($line))),
             explode(PHP_EOL, trim($input)),
         );
     }
@@ -21,10 +26,10 @@ class Dec09 implements Solver
         foreach ($map as $y => $line) {
             foreach ($line as $x => $depth) {
                 if (
-                    $depth < ($map[$y][$x - 1] ?? 9) &&
-                    $depth < ($map[$y][$x + 1] ?? 9) &&
-                    $depth < ($map[$y - 1][$x] ?? 9) &&
-                    $depth < ($map[$y + 1][$x] ?? 9)
+                    $depth < ($map[$y][$x - 1] ?? 9)
+                    && $depth < ($map[$y][$x + 1] ?? 9)
+                    && $depth < ($map[$y - 1][$x] ?? 9)
+                    && $depth < ($map[$y + 1][$x] ?? 9)
                 ) {
                     $sum += 1 + $depth;
                 }
@@ -41,9 +46,9 @@ class Dec09 implements Solver
         $cols = count($map[0]);
         $basins = [];
 
-        for ($y = 0; $y < $rows; $y++) {
-            for ($x = 0; $x < $cols; $x++) {
-                if ($map[$y][$x] === 9) {
+        for ($y = 0; $y < $rows; ++$y) {
+            for ($x = 0; $x < $cols; ++$x) {
+                if (9 === $map[$y][$x]) {
                     continue;
                 }
 
@@ -51,6 +56,7 @@ class Dec09 implements Solver
             }
         }
         rsort($basins);
+
         return $basins[0] * $basins[1] * $basins[2];
     }
 
@@ -62,26 +68,26 @@ class Dec09 implements Solver
         --$cols;
 
         while ([$y, $x] = array_shift($queue)) {
-            if ($map[$y][$x] === 9) {
+            if (9 === $map[$y][$x]) {
                 continue;
             }
 
             $map[$y][$x] = 9;
-            $size += 1;
+            ++$size;
 
-            if ($y > 0 && ($map[$y - 1][$x] !== 9)) {
+            if ($y > 0 && (9 !== $map[$y - 1][$x])) {
                 $queue[] = [$y - 1, $x];
             }
 
-            if ($y < $rows && ($map[$y + 1][$x] !== 9)) {
+            if ($y < $rows && (9 !== $map[$y + 1][$x])) {
                 $queue[] = [$y + 1, $x];
             }
 
-            if ($x > 0 && ($map[$y][$x - 1] !== 9)) {
+            if ($x > 0 && (9 !== $map[$y][$x - 1])) {
                 $queue[] = [$y, $x - 1];
             }
 
-            if ($x < $cols && ($map[$y][$x + 1] !== 9)) {
+            if ($x < $cols && (9 !== $map[$y][$x + 1])) {
                 $queue[] = [$y, $x + 1];
             }
         }

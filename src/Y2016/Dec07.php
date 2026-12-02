@@ -1,7 +1,12 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2016;
 
 use AoC\Solver;
+
+use function strlen;
+
+use const PHP_EOL;
 
 class Dec07 implements Solver
 {
@@ -33,9 +38,9 @@ class Dec07 implements Solver
             $abas = [];
 
             foreach ($hypernets as $hypernet) {
-                for ($i = 1; $i < strlen($hypernet) - 3; $i++) {
+                for ($i = 1; $i < strlen($hypernet) - 3; ++$i) {
                     if ($hypernet[$i] === $hypernet[$i + 2]) {
-                        $abas[] = $hypernet[$i + 1] . $hypernet[$i] . $hypernet[$i + 1];
+                        $abas[] = $hypernet[$i + 1].$hypernet[$i].$hypernet[$i + 1];
                     }
                 }
             }

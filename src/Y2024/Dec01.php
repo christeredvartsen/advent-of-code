@@ -1,9 +1,11 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2024;
 
 use AoC\Solver;
 
 use function AoC\stringToStrings;
+use function count;
 
 class Dec01 implements Solver
 {
@@ -22,7 +24,7 @@ class Dec01 implements Solver
 
         $diff = 0;
 
-        for ($i = 0; $i < count($left); $i++) {
+        for ($i = 0; $i < count($left); ++$i) {
             $diff += abs($left[$i] - $right[$i]);
         }
 
@@ -41,7 +43,7 @@ class Dec01 implements Solver
 
         return array_reduce(
             $left,
-            fn (int $carry, string $l): int => $carry + (int) $l * ($right[$l] ?? 0),
+            static fn (int $carry, string $l): int => $carry + (int) $l * ($right[$l] ?? 0),
             0,
         );
     }

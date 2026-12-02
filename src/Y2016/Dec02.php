@@ -1,7 +1,12 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2016;
 
 use AoC\Solver;
+
+use function strlen;
+
+use const PHP_EOL;
 
 class Dec02 implements Solver
 {
@@ -17,7 +22,7 @@ class Dec02 implements Solver
         $code = '';
 
         foreach ($instructions as $instruction) {
-            for ($i = 0; $i < strlen($instruction); $i++) {
+            for ($i = 0; $i < strlen($instruction); ++$i) {
                 [$y, $x] = $movements[$instruction[$i]];
                 $newPos = [$pos[0] + $y, $pos[1] + $x];
 

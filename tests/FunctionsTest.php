@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC;
 
 use PHPUnit\Framework\Attributes\CoversFunction;
@@ -95,7 +96,7 @@ class FunctionsTest extends TestCase
 
     #[TestWith([134, 100, 34])]
     #[TestWith([34, 100, 34])]
-    #[TestWith([123132134, 100, 34])]
+    #[TestWith([123_132_134, 100, 34])]
     #[TestWith([-34, 100, 66])]
     public function testMod(int $a, int $b, int $result): void
     {
@@ -110,9 +111,9 @@ class FunctionsTest extends TestCase
     }
 
     #[TestWith([[0, 0, 0], [0, 0, 0], 0])]
-    #[TestWith([[1,2,3], [4,2,3], 3])]
-    #[TestWith([[1,2,3], [1,7,3], 5])]
-    #[TestWith([[1,2,3], [1,2,9], 6])]
+    #[TestWith([[1, 2, 3], [4, 2, 3], 3])]
+    #[TestWith([[1, 2, 3], [1, 7, 3], 5])]
+    #[TestWith([[1, 2, 3], [1, 2, 9], 6])]
     public function testDistance(array $a, array $b, float $distance): void
     {
         $this->assertEquals($distance, distance($a, $b));

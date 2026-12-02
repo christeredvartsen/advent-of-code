@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Command;
 
 use AoC\Solver;
@@ -9,6 +10,9 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 use function AoC\getInputFile;
+use function sprintf;
+
+use const PHP_EOL;
 
 #[AsCommand(
     name: 'solve',
@@ -27,25 +31,27 @@ class Solve extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $day  = (int) $input->getArgument('day');
-        $year  = (int) $input->getArgument('year');
+        $day = (int) $input->getArgument('day');
+        $year = (int) $input->getArgument('year');
 
         if (1 > $day || 25 < $day) {
-            $output->writeln('<error>Invalid day: ' . $day . '</error>');
+            $output->writeln('<error>Invalid day: '.$day.'</error>');
+
             return Command::FAILURE;
         }
 
         $dayAsString = sprintf('%02d', $day);
 
         $output->write([
-            $header = 'Solving ' . date('M jS, Y', strtotime($year . '-12-' . $dayAsString)),
-            str_repeat('=', strlen($header)),
+            $header = 'Solving '.date('M jS, Y', strtotime($year.'-12-'.$dayAsString)),
+            str_repeat('=', \strlen($header)),
         ], true);
 
-        $solverName = 'AoC\\Y' . $year . '\\Dec' . $dayAsString;
+        $solverName = 'AoC\\Y'.$year.'\\Dec'.$dayAsString;
 
         if (!class_exists($solverName)) {
             $output->writeln('<error>No solve for this day (yet)</error>');
+
             return Command::FAILURE;
         }
 
@@ -53,6 +59,7 @@ class Solve extends Command
 
         if (!$solver instanceof Solver) {
             $output->writeln('<error>Solver does not currently implement Aoc\\Solver</error>');
+
             return Command::FAILURE;
         }
 
@@ -70,11 +77,11 @@ class Solve extends Command
 
         $start = microtime(true);
         $parts['1']['result'] = $solver->solvePart1($data);
-        $parts['1']['ms'] = (microtime(true) - $start) * 1000;
+        $parts['1']['ms'] = (microtime(true) - $start) * 1_000;
 
         $start = microtime(true);
         $parts['2']['result'] = $solver->solvePart2($data);
-        $parts['2']['ms'] = (microtime(true) - $start) * 1000;
+        $parts['2']['ms'] = (microtime(true) - $start) * 1_000;
 
         foreach (['1', '2'] as $part) {
             $result = $parts[$part]['result'];
@@ -84,7 +91,7 @@ class Solve extends Command
 
             if (str_contains((string) $result, PHP_EOL)) {
                 $longestLine = max(array_map(strlen(...), explode(PHP_EOL, $result)));
-                $separator = PHP_EOL . str_repeat('-', $longestLine) . PHP_EOL;
+                $separator = PHP_EOL.str_repeat('-', $longestLine).PHP_EOL;
 
                 $output->writeln(
                     sprintf(

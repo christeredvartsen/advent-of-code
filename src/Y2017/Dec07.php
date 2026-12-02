@@ -1,9 +1,11 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2017;
 
 use AoC\Solver;
 
 use function AoC\stringToStrings;
+use function count;
 
 class Dec07 implements Solver
 {
@@ -34,7 +36,7 @@ class Dec07 implements Solver
             'programs' => $programs,
             'base' => key(array_filter(
                 $programs,
-                fn (array $program): bool => 0 === count($program['heldBy']),
+                static fn (array $program): bool => 0 === count($program['heldBy']),
             )),
         ];
     }
@@ -74,6 +76,7 @@ class Dec07 implements Solver
     public function solvePart2(string $input)
     {
         ['programs' => $programs, 'base' => $base] = $this->getPrograms($input);
+
         return $this->findInbalance($programs, $programs[$base]['isHolding'])[1];
     }
 }

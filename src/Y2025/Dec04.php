@@ -1,9 +1,11 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2025;
 
 use AoC\Solver;
 
 use function AoC\stringToStrings;
+use function count;
 
 class Dec04 implements Solver
 {
@@ -13,6 +15,7 @@ class Dec04 implements Solver
             str_split(...),
             stringToStrings($input),
         );
+
         return [$grid, count($grid), count($grid[0])];
     }
 
@@ -21,31 +24,31 @@ class Dec04 implements Solver
         [$grid, $height, $len] = $this->grid($input);
         $accessible = 0;
 
-        for ($y = 0; $y < $height; $y++) {
-            for ($x = 0; $x < $len; $x++) {
-                if ($grid[$y][$x] !== '@') {
+        for ($y = 0; $y < $height; ++$y) {
+            for ($x = 0; $x < $len; ++$x) {
+                if ('@' !== $grid[$y][$x]) {
                     continue;
                 }
 
                 $surrounding = 0;
 
-                for ($yy = -1; $yy <= 1; $yy++) {
-                    for ($xx = -1; $xx <= 1; $xx++) {
-                        if ($yy === 0 && $xx === 0) {
+                for ($yy = -1; $yy <= 1; ++$yy) {
+                    for ($xx = -1; $xx <= 1; ++$xx) {
+                        if (0 === $yy && 0 === $xx) {
                             continue;
                         }
 
                         if (($grid[$y + $yy][$x + $xx] ?? null) === '@') {
-                            $surrounding++;
+                            ++$surrounding;
                         }
 
-                        if ($surrounding === 4) {
+                        if (4 === $surrounding) {
                             continue 3;
                         }
                     }
                 }
 
-                $accessible++;
+                ++$accessible;
             }
         }
 
@@ -60,36 +63,36 @@ class Dec04 implements Solver
         while (true) {
             $cleared = 0;
 
-            for ($y = 0; $y < $height; $y++) {
-                for ($x = 0; $x < $len; $x++) {
-                    if ($grid[$y][$x] !== '@') {
+            for ($y = 0; $y < $height; ++$y) {
+                for ($x = 0; $x < $len; ++$x) {
+                    if ('@' !== $grid[$y][$x]) {
                         continue;
                     }
 
                     $surrounding = 0;
 
-                    for ($yy = -1; $yy <= 1; $yy++) {
-                        for ($xx = -1; $xx <= 1; $xx++) {
-                            if ($yy === 0 && $xx === 0) {
+                    for ($yy = -1; $yy <= 1; ++$yy) {
+                        for ($xx = -1; $xx <= 1; ++$xx) {
+                            if (0 === $yy && 0 === $xx) {
                                 continue;
                             }
 
                             if (($grid[$y + $yy][$x + $xx] ?? null) === '@') {
-                                $surrounding++;
+                                ++$surrounding;
                             }
 
-                            if ($surrounding === 4) {
+                            if (4 === $surrounding) {
                                 continue 3;
                             }
                         }
                     }
 
                     $grid[$y][$x] = '.';
-                    $cleared++;
+                    ++$cleared;
                 }
             }
 
-            if ($cleared === 0) {
+            if (0 === $cleared) {
                 break;
             }
 

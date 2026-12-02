@@ -1,7 +1,10 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2016;
 
 use AoC\Solver;
+
+use const PHP_EOL;
 
 class Dec10 implements Solver
 {
@@ -25,6 +28,7 @@ class Dec10 implements Solver
         }
 
         $bot['instruction'] = $instruction;
+
         return $bot;
     }
 
@@ -97,12 +101,14 @@ class Dec10 implements Solver
     public function solvePart1(string $input)
     {
         $bots = $this->parseInput($input);
-        return $this->runInstructions($bots, fn (array $bot): bool => 17 === $bot['min'] && 61 === $bot['max']);
+
+        return $this->runInstructions($bots, static fn (array $bot): bool => 17 === $bot['min'] && 61 === $bot['max']);
     }
 
     public function solvePart2(string $input)
     {
         $bots = $this->parseInput($input);
+
         return $this->runInstructions($bots);
     }
 }

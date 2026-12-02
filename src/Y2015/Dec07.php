@@ -1,11 +1,16 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2015;
 
 use AoC\Solver;
 
+use function count;
+
+use const PHP_EOL;
+
 class Dec07 implements Solver
 {
-    private function order(string $wire, array $wires, &$visited, &$orderedWires)
+    private function order(string $wire, array $wires, &$visited, &$orderedWires): void
     {
         if (isset($visited[$wire])) {
             return;
@@ -54,7 +59,7 @@ class Dec07 implements Solver
     private function executeInstructions(array $instructions): array
     {
         $wires = [];
-        $get = fn ($v, array $wires): int => is_numeric($v) ? (int) $v : $wires[$v];
+        $get = static fn ($v, array $wires): int => is_numeric($v) ? (int) $v : $wires[$v];
 
         foreach ($instructions as $wire => $instruction) {
             $elements = count($instruction);
@@ -91,6 +96,7 @@ class Dec07 implements Solver
     {
         $instructions = $this->parseInput($input);
         $instructions['b'] = [$this->solvePart1($input)];
+
         return $this->executeInstructions($instructions)['a'];
     }
 }

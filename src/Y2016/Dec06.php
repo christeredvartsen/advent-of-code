@@ -1,7 +1,13 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2016;
 
 use AoC\Solver;
+
+use function chr;
+use function count;
+
+use const PHP_EOL;
 
 class Dec06 implements Solver
 {
@@ -10,7 +16,7 @@ class Dec06 implements Solver
         $lines = array_map(str_split(...), explode(PHP_EOL, $input));
         $message = '';
 
-        for ($i = 0; $i < count($lines[0]); $i++) {
+        for ($i = 0; $i < count($lines[0]); ++$i) {
             $count = count_chars(implode('', array_column($lines, $i)), 1);
             $sort($count);
             $message .= chr(key($count));

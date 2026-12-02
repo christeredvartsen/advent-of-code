@@ -1,7 +1,10 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2017;
 
 use AoC\Solver;
+
+use const PHP_EOL;
 
 class Dec05 implements Solver
 {
@@ -12,7 +15,7 @@ class Dec05 implements Solver
 
     private function run(array $jumps, callable $adjust): int
     {
-        for ($pos = $steps = 0; isset($jumps[$pos]); $steps++) {
+        for ($pos = $steps = 0; isset($jumps[$pos]); ++$steps) {
             $oldPos = $pos;
             $pos += $jumps[$pos];
             $jumps[$oldPos] = $adjust($jumps[$oldPos]);
@@ -25,7 +28,7 @@ class Dec05 implements Solver
     {
         return $this->run(
             $this->parseInput($input),
-            fn (int $jump): int => $jump + 1,
+            static fn (int $jump): int => $jump + 1,
         );
     }
 
@@ -33,7 +36,7 @@ class Dec05 implements Solver
     {
         return $this->run(
             $this->parseInput($input),
-            fn (int $jump): int => $jump >= 3 ? $jump - 1 : $jump + 1,
+            static fn (int $jump): int => $jump >= 3 ? $jump - 1 : $jump + 1,
         );
     }
 }

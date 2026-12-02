@@ -1,7 +1,12 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
+
+use function count;
+
+use const PHP_EOL;
 
 class Dec10 implements Solver
 {
@@ -22,8 +27,8 @@ class Dec10 implements Solver
     public const SYNTAX_ERROR_SCORE = [
         ')' => 3,
         ']' => 57,
-        '}' => 1197,
-        '>' => 25137,
+        '}' => 1_197,
+        '>' => 25_137,
     ];
 
     public const AUTOCOMPLETE_SCORE = [
@@ -36,7 +41,7 @@ class Dec10 implements Solver
     private function parseInput(string $input): array
     {
         return array_map(
-            fn (string $line): array => str_split(trim($line)),
+            static fn (string $line): array => str_split(trim($line)),
             explode(PHP_EOL, trim($input)),
         );
     }
@@ -47,7 +52,7 @@ class Dec10 implements Solver
         $score = 0;
         $openers = [];
 
-        for ($i = 0; $i < $len; $i++) {
+        for ($i = 0; $i < $len; ++$i) {
             $char = $line[$i];
 
             if (isset(self::CLOSERS[$char])) {
@@ -93,16 +98,17 @@ class Dec10 implements Solver
     public function solvePart2(string $input)
     {
         $scores = array_map(
-            fn (array $score): int => $score[0],
+            static fn (array $score): int => $score[0],
             array_filter(
                 array_map(
                     $this->getLineScore(...),
                     $this->parseInput($input),
                 ),
-                fn (array $line): bool => !$line[1],
+                static fn (array $line): bool => !$line[1],
             ),
         );
         sort($scores);
+
         return $scores[floor(count($scores) / 2)];
     }
 }

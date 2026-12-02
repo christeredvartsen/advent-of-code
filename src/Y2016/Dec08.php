@@ -1,7 +1,12 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2016;
 
 use AoC\Solver;
+
+use function count;
+
+use const PHP_EOL;
 
 class Dec08 implements Solver
 {
@@ -19,8 +24,8 @@ class Dec08 implements Solver
                 $width = (int) $match[1];
                 $height = (int) $match[2];
 
-                for ($y = 0; $y < $height; $y++) {
-                    for ($x = 0; $x < $width; $x++) {
+                for ($y = 0; $y < $height; ++$y) {
+                    for ($x = 0; $x < $width; ++$x) {
                         $screen[$y][$x] = '#';
                     }
                 }
@@ -44,8 +49,8 @@ class Dec08 implements Solver
         $output = '';
         $numPixelsLit = 0;
 
-        for ($y = 0; $y < $this->screenHeight; $y++) {
-            for ($x = 0; $x < $this->screenWidth; $x++) {
+        for ($y = 0; $y < $this->screenHeight; ++$y) {
+            for ($x = 0; $x < $this->screenWidth; ++$x) {
                 if ('#' === $screen[$y][$x]) {
                     ++$numPixelsLit;
                 }
@@ -62,12 +67,14 @@ class Dec08 implements Solver
     public function solvePart1(string $input)
     {
         [,$numPixelsLit] = $this->applyInstructionsToScreen(explode(PHP_EOL, $input));
+
         return $numPixelsLit;
     }
 
     public function solvePart2(string $input)
     {
-        [$output,] = $this->applyInstructionsToScreen(explode(PHP_EOL, $input));
+        [$output] = $this->applyInstructionsToScreen(explode(PHP_EOL, $input));
+
         return $output;
     }
 }

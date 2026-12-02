@@ -1,9 +1,12 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2025;
 
 use AoC\Solver;
 
 use function AoC\stringToStrings;
+use function count;
+use function strlen;
 
 class Dec03 implements Solver
 {
@@ -12,7 +15,7 @@ class Dec03 implements Solver
         $len = strlen($bank);
         $batteries = [];
 
-        for ($i = 0; $i < $len; $i++) {
+        for ($i = 0; $i < $len; ++$i) {
             $battery = $bank[$i];
 
             while ($batteries && end($batteries) < $battery && (count($batteries) - 1 + ($len - $i)) >= $num) {
@@ -33,6 +36,7 @@ class Dec03 implements Solver
         foreach (stringToStrings($input) as $bank) {
             $sum += $this->bestBatteries($bank, 2);
         }
+
         return $sum;
     }
 

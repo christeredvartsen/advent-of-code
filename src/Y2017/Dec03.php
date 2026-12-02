@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2017;
 
 use AoC\Solver;
@@ -15,8 +16,8 @@ class Dec03 implements Solver
     private function shouldTurn(int $v, int $h): bool
     {
         if (
-            (abs($v) === abs($h) && (-$v !== $h || $v > 0)) ||
-            ($h - 1 === -$v && $v <= 0)
+            (abs($v) === abs($h) && (-$v !== $h || $v > 0))
+            || ($h - 1 === -$v && $v <= 0)
         ) {
             return true;
         }
@@ -28,16 +29,16 @@ class Dec03 implements Solver
     {
         switch ($data['facing']) {
             case 'U':
-                $data['v'] += 1;
+                ++$data['v'];
                 break;
             case 'D':
-                $data['v'] -= 1;
+                --$data['v'];
                 break;
             case 'L':
-                $data['h'] -= 1;
+                --$data['h'];
                 break;
             case 'R':
-                $data['h'] += 1;
+                ++$data['h'];
                 break;
         }
 
@@ -62,7 +63,7 @@ class Dec03 implements Solver
             'h' => 0,
         ];
 
-        for ($i = 0; $i < $input - 1; $i++) {
+        for ($i = 0; $i < $input - 1; ++$i) {
             $data = $this->move($data);
         }
 

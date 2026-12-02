@@ -1,7 +1,13 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
+
+use function count;
+use function strlen;
+
+use const PHP_EOL;
 
 class Dec14 implements Solver
 {
@@ -10,7 +16,7 @@ class Dec14 implements Solver
         $lines = explode(PHP_EOL, trim($input));
         $numLines = count($lines);
 
-        for ($i = 2; $i < $numLines; $i++) {
+        for ($i = 2; $i < $numLines; ++$i) {
             [$from, $_, $to] = explode(' ', trim($lines[$i]));
             $mapping[$from] = $to;
         }
@@ -23,18 +29,18 @@ class Dec14 implements Solver
         $len = strlen($template) - 1;
         $stats = [];
 
-        for ($i = 0; $i < $len; $i++) {
-            $pair = $template[$i] . $template[$i + 1];
+        for ($i = 0; $i < $len; ++$i) {
+            $pair = $template[$i].$template[$i + 1];
             $stats[$pair] = isset($stats[$pair]) ? $stats[$pair] + 1 : 1;
         }
 
-        for ($step = 0; $step < $steps; $step++) {
+        for ($step = 0; $step < $steps; ++$step) {
             $updatedStats = [];
 
             foreach ($stats as $pair => $count) {
-                $left = $pair[0] . $mapping[$pair];
-                $right = $mapping[$pair] . $pair[1];
-                $updatedStats[$left]  = isset($updatedStats[$left]) ? $updatedStats[$left] + $count : $count;
+                $left = $pair[0].$mapping[$pair];
+                $right = $mapping[$pair].$pair[1];
+                $updatedStats[$left] = isset($updatedStats[$left]) ? $updatedStats[$left] + $count : $count;
                 $updatedStats[$right] = isset($updatedStats[$right]) ? $updatedStats[$right] + $count : $count;
             }
 
@@ -45,7 +51,7 @@ class Dec14 implements Solver
             $letters[$pair[0]] = isset($letters[$pair[0]]) ? $letters[$pair[0]] + $count : $count;
         }
 
-        $letters[$template[-1]] += 1;
+        ++$letters[$template[-1]];
         sort($letters);
 
         return array_pop($letters) - $letters[0];

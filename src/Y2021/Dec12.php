@@ -1,8 +1,11 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
 use AoC\Y2021\Dec12\Cave;
+
+use const PHP_EOL;
 
 class Dec12 implements Solver
 {
@@ -33,14 +36,14 @@ class Dec12 implements Solver
     private function travelFrom(Cave $current, int &$numPaths, bool $twoVisitsAllowed = false, bool &$currentlyInCaveForTheSecondTime = false): void
     {
         if ($current->small) {
-            $current->visited += 1;
+            ++$current->visited;
         }
 
         $twiceInCave = false;
 
         foreach ($current->connections as $to) {
             if ($to->isEnd) {
-                $numPaths += 1;
+                ++$numPaths;
                 continue;
             }
 
@@ -61,7 +64,7 @@ class Dec12 implements Solver
         }
 
         if ($current->small) {
-            $current->visited -= 1;
+            --$current->visited;
         }
     }
 
@@ -70,6 +73,7 @@ class Dec12 implements Solver
         $caves = $this->parseInput($input);
         $numPaths = 0;
         $this->travelFrom($caves['start'], $numPaths);
+
         return $numPaths;
     }
 
@@ -78,6 +82,7 @@ class Dec12 implements Solver
         $caves = $this->parseInput($input);
         $numPaths = 0;
         $this->travelFrom($caves['start'], $numPaths, true);
+
         return $numPaths;
     }
 }

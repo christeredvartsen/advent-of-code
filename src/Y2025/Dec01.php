@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2025;
 
 use AoC\Solver;
@@ -12,7 +13,7 @@ class Dec01 implements Solver
     private function distances(string $input): array
     {
         return array_map(
-            fn (string $line): int => $line[0] === 'L'
+            static fn (string $line): int => 'L' === $line[0]
             ? -((int) substr($line, 1))
             : (int) substr($line, 1),
             stringToStrings($input),
@@ -26,8 +27,8 @@ class Dec01 implements Solver
 
         foreach ($this->distances($input) as $distance) {
             $position = mod($position + $distance, 100);
-            if ($position === 0) {
-                $password++;
+            if (0 === $position) {
+                ++$password;
             }
         }
 
@@ -44,10 +45,10 @@ class Dec01 implements Solver
             $password += $turns;
 
             if (
-                ($distance < 0 && $position !== 0 && $position + $mod <= 0)
+                ($distance < 0 && 0 !== $position && $position + $mod <= 0)
                 || ($position + $mod >= 100)
             ) {
-                $password++;
+                ++$password;
             }
 
             $position = mod($position + $distance, 100);

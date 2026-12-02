@@ -1,7 +1,12 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2015;
 
 use AoC\Solver;
+
+use function strlen;
+
+use const PHP_EOL;
 
 class Dec08 implements Solver
 {
@@ -9,7 +14,7 @@ class Dec08 implements Solver
     {
         return array_reduce(
             explode(PHP_EOL, $input),
-            fn (int $c, string $l): int => $c + strlen($l) - strlen(stripcslashes(trim($l, '"'))),
+            static fn (int $c, string $l): int => $c + strlen($l) - strlen(stripcslashes(trim($l, '"'))),
             0,
         );
     }
@@ -18,7 +23,7 @@ class Dec08 implements Solver
     {
         return array_reduce(
             explode(PHP_EOL, $input),
-            fn (int $c, string $l): int => $c + strlen('"' . addslashes($l) . '"') - strlen($l),
+            static fn (int $c, string $l): int => $c + strlen('"'.addslashes($l).'"') - strlen($l),
             0,
         );
     }

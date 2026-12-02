@@ -1,9 +1,11 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2023;
 
 use AoC\Solver;
 
 use function AoC\stringToStrings;
+use function sprintf;
 
 class Dec02 implements Solver
 {
@@ -13,9 +15,9 @@ class Dec02 implements Solver
 
         foreach (stringToStrings($input) as $i => $sets) {
             $colors = [
-                'red'   => 0,
+                'red' => 0,
                 'green' => 0,
-                'blue'  => 0,
+                'blue' => 0,
             ];
 
             foreach (explode(';', $sets) as $set) {
@@ -39,8 +41,7 @@ class Dec02 implements Solver
     {
         return array_reduce(
             $this->parseInput($input),
-            fn (int $carry, array $game): int =>
-                $game['red'] > 12 || $game['green'] > 13 || $game['blue'] > 14
+            static fn (int $carry, array $game): int => $game['red'] > 12 || $game['green'] > 13 || $game['blue'] > 14
                 ? $carry
                 : $carry + $game['id'],
             0,
@@ -51,7 +52,7 @@ class Dec02 implements Solver
     {
         return array_reduce(
             $this->parseInput($input),
-            fn (int $carry, array $game): int => $game['red'] * $game['green'] * $game['blue'] + $carry,
+            static fn (int $carry, array $game): int => $game['red'] * $game['green'] * $game['blue'] + $carry,
             0,
         );
     }

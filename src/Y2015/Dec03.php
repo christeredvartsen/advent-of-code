@@ -1,7 +1,11 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2015;
 
 use AoC\Solver;
+
+use function count;
+use function strlen;
 
 class Dec03 implements Solver
 {
@@ -10,30 +14,30 @@ class Dec03 implements Solver
         $houses['0,0'] = $numSantas;
         $santas = array_fill(0, $numSantas, ['x' => 0, 'y' => 0]);
 
-        for ($i = 0; $i < strlen($instructions); $i++) {
+        for ($i = 0; $i < strlen($instructions); ++$i) {
             $santa = &$santas[$i % $numSantas];
 
             switch ($instructions[$i]) {
                 case '^':
-                    $santa['y'] -= 1;
+                    --$santa['y'];
                     break;
                 case '>':
-                    $santa['x'] += 1;
+                    ++$santa['x'];
                     break;
                 case '<':
-                    $santa['x'] -= 1;
+                    --$santa['x'];
                     break;
                 case 'v':
-                    $santa['y'] += 1;
+                    ++$santa['y'];
                     break;
             }
 
-            $pos = $santa['x'] . ',' . $santa['y'];
+            $pos = $santa['x'].','.$santa['y'];
 
             if (!isset($houses[$pos])) {
                 $houses[$pos] = 1;
             } else {
-                $houses[$pos] += 1;
+                ++$houses[$pos];
             }
         }
 

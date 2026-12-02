@@ -1,16 +1,20 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2017;
 
 use AoC\Solver;
 
 use function AoC\sortString;
+use function count;
+
+use const PHP_EOL;
 
 class Dec04 implements Solver
 {
     private function parseInput(string $input): array
     {
         return array_map(
-            fn (string $line): array => explode(' ', $line),
+            static fn (string $line): array => explode(' ', $line),
             explode(PHP_EOL, $input),
         );
     }
@@ -19,7 +23,7 @@ class Dec04 implements Solver
     {
         return count(array_filter(
             $this->parseInput($input),
-            fn (array $words): bool => count($words) === count(array_unique($words)),
+            static fn (array $words): bool => count($words) === count(array_unique($words)),
         ));
     }
 
@@ -27,13 +31,13 @@ class Dec04 implements Solver
     {
         return count(array_filter(
             array_map(
-                fn (array $words): array => array_map(
-                    fn (string $word): string => sortString($word),
+                static fn (array $words): array => array_map(
+                    static fn (string $word): string => sortString($word),
                     $words,
                 ),
                 $this->parseInput($input),
             ),
-            fn (array $words): bool => count($words) === count(array_unique($words)),
+            static fn (array $words): bool => count($words) === count(array_unique($words)),
         ));
     }
 }

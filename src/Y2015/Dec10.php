@@ -1,16 +1,19 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2015;
 
 use AoC\Solver;
+
+use function strlen;
 
 class Dec10 implements Solver
 {
     private function lookAndSay(string $number, int $steps): string
     {
-        for ($i = 0; $i < $steps; $i++) {
+        for ($i = 0; $i < $steps; ++$i) {
             $number = preg_replace_callback(
                 '/(\d)\\1*/',
-                fn (array $m): string => strlen($m[0]) . $m[1],
+                static fn (array $m): string => strlen($m[0]).$m[1],
                 $number,
             );
         }

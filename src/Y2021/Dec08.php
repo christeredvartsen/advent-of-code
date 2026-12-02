@@ -1,8 +1,15 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
 use InvalidArgumentException;
+
+use function chr;
+use function count;
+use function strlen;
+
+use const PHP_EOL;
 
 class Dec08 implements Solver
 {
@@ -43,6 +50,7 @@ class Dec08 implements Solver
     private function getUniqueLetter(string ...$letters): string
     {
         $chars = count_chars(implode('', $letters), 1);
+
         return chr(array_flip($chars)[1]);
     }
 
@@ -89,7 +97,7 @@ class Dec08 implements Solver
             $len = strlen($scrambledSignal);
             $correctSignal = [];
 
-            for ($i = 0; $i < $len; $i++) {
+            for ($i = 0; $i < $len; ++$i) {
                 $correctSignal[] = $mapping[$scrambledSignal[$i]];
             }
 
@@ -113,7 +121,7 @@ class Dec08 implements Solver
             'acf' => 7,
             'abcdefg' => 8,
             'abcdfg' => 9,
-            default => throw new InvalidArgumentException('Invalid signal: ' . $signal),
+            default => throw new InvalidArgumentException('Invalid signal: '.$signal),
         };
     }
 
@@ -121,9 +129,9 @@ class Dec08 implements Solver
     {
         return array_sum(
             array_map(
-                fn (array $outputs): int => count(array_filter(
+                static fn (array $outputs): int => count(array_filter(
                     $outputs,
-                    fn (string $o): bool => 2 === ($l = strlen($o)) || 3 === $l || 4 === $l || 7 === $l,
+                    static fn (string $o): bool => 2 === ($l = strlen($o)) || 3 === $l || 4 === $l || 7 === $l,
                 )),
                 $this->parseInput($input)[1],
             ),

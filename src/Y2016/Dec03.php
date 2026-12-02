@@ -1,14 +1,20 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2016;
 
 use AoC\Solver;
+
+use function count;
+
+use const PHP_EOL;
+use const PREG_SPLIT_NO_EMPTY;
 
 class Dec03 implements Solver
 {
     private function parseInput(string $input): array
     {
         return array_map(
-            fn (string $line): array => array_map(intval(...), preg_split('/ +/', $line, 3, PREG_SPLIT_NO_EMPTY)),
+            static fn (string $line): array => array_map(intval(...), preg_split('/ +/', $line, 3, PREG_SPLIT_NO_EMPTY)),
             explode(PHP_EOL, $input),
         );
     }
@@ -16,6 +22,7 @@ class Dec03 implements Solver
     private function isValidTriangle(array $triangle): bool
     {
         sort($triangle);
+
         return $triangle[0] + $triangle[1] > $triangle[2];
     }
 
@@ -30,9 +37,9 @@ class Dec03 implements Solver
         $valid = 0;
 
         for ($y = 0; $y < count($triangles); $y += 3) {
-            for ($x = 0; $x < 3; $x++) {
+            for ($x = 0; $x < 3; ++$x) {
                 if ($this->isValidTriangle([$triangles[$y][$x], $triangles[$y + 1][$x], $triangles[$y + 2][$x]])) {
-                    $valid += 1;
+                    ++$valid;
                 }
             }
         }

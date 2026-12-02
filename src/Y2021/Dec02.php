@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
@@ -8,12 +9,13 @@ use function AoC\stringToStrings;
 class Dec02 implements Solver
 {
     private const string FORWARD = 'forward';
-    private const string UP      = 'up';
-    private const string DOWN    = 'down';
+    private const string UP = 'up';
+    private const string DOWN = 'down';
 
     private function parseInstruction(string $instruction): array
     {
         $parts = explode(' ', $instruction);
+
         return [$parts[0], (int) $parts[1]];
     }
 

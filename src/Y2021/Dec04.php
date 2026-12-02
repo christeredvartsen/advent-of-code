@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
@@ -11,9 +12,9 @@ class Dec04 implements Solver
     {
         $winningBoards = [];
 
-        for ($board = 0; $board < $input->numBoards; $board++) {
-            for ($row = 0; $row < 5; $row++) {
-                for ($col = 0; $col < 5; $col++) {
+        for ($board = 0; $board < $input->numBoards; ++$board) {
+            for ($row = 0; $row < 5; ++$row) {
+                for ($col = 0; $col < 5; ++$col) {
                     if ($number === $input->boards[$board][$row][$col]) {
                         $input->boards[$board][$row][$col] = true;
                     }
@@ -42,13 +43,13 @@ class Dec04 implements Solver
         $bingo = false;
         $boardScore = 0;
 
-        for ($row = 0; $row < 5; $row++) {
+        for ($row = 0; $row < 5; ++$row) {
             $unmarked = 0;
 
-            for ($col = 0; $col < 5; $col++) {
+            for ($col = 0; $col < 5; ++$col) {
                 if (true !== $board[$row][$col]) {
                     $boardScore += $board[$row][$col];
-                    $unmarked++;
+                    ++$unmarked;
                 }
             }
 
@@ -61,12 +62,12 @@ class Dec04 implements Solver
             return $boardScore;
         }
 
-        for ($col = 0; $col < 5; $col++) {
+        for ($col = 0; $col < 5; ++$col) {
             $unmarked = 0;
 
-            for ($row = 0; $row < 5; $row++) {
+            for ($row = 0; $row < 5; ++$row) {
                 if (true !== $board[$row][$col]) {
-                    $unmarked++;
+                    ++$unmarked;
                 }
             }
 
@@ -82,7 +83,7 @@ class Dec04 implements Solver
     {
         $input = new Input($input);
 
-        for ($i = 0; $i < $input->numNums; $i++) {
+        for ($i = 0; $i < $input->numNums; ++$i) {
             $winningBoards = $this->shoutNumber($input->nums[$i], $input);
 
             if ([] !== $winningBoards) {
@@ -97,13 +98,13 @@ class Dec04 implements Solver
     {
         $input = new Input($input);
 
-        for ($i = 0; $i < $input->numNums; $i++) {
+        for ($i = 0; $i < $input->numNums; ++$i) {
             $winningBoards = $this->shoutNumber($input->nums[$i], $input, false);
 
             if ([] !== $winningBoards) {
                 foreach ($winningBoards as $winner) {
                     unset($input->boards[$winner['index']]);
-                    $input->numBoards--;
+                    --$input->numBoards;
                 }
 
                 $input->boards = array_values($input->boards);

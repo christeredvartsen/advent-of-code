@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
@@ -83,16 +84,16 @@ class Dec16 implements Solver
                 }
 
                 $bits = substr($bits, 16 + $length);
-                [$subPackets,] = $this->parseBits($subPacketsAsBits);
+                [$subPackets] = $this->parseBits($subPacketsAsBits);
             } else {
                 $numSubPackets = bindec(substr($bits, 1, 11));
                 [$subPackets, $bits] = $this->parseBits(substr($bits, 12), $numSubPackets);
             }
 
             $packets[] = [
-                'version'    => $version,
-                'id'         => $id,
-                'value'      => $value,
+                'version' => $version,
+                'id' => $id,
+                'value' => $value,
                 'subPackets' => $subPackets,
             ];
 
@@ -139,13 +140,15 @@ class Dec16 implements Solver
 
     public function solvePart1(string $input)
     {
-        [$packets,] = $this->parseInput($input);
+        [$packets] = $this->parseInput($input);
+
         return $this->getVersionSum($packets[0]);
     }
 
     public function solvePart2(string $input)
     {
-        [$packets,] = $this->parseInput($input);
+        [$packets] = $this->parseInput($input);
+
         return $this->getPacketValue($packets[0]);
     }
 }

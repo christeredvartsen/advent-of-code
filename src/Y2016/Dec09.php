@@ -1,7 +1,10 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2016;
 
 use AoC\Solver;
+
+use function strlen;
 
 class Dec09 implements Solver
 {
@@ -9,6 +12,7 @@ class Dec09 implements Solver
     {
         $marker = substr($content, 0, strpos($content, ')') + 1);
         [$chars, $repeat] = explode('x', trim($marker, '()'));
+
         return [(int) $chars, (int) $repeat, strlen($marker)];
     }
 
@@ -19,14 +23,14 @@ class Dec09 implements Solver
         $i = 0;
 
         while ($i < $len) {
-            if ($compressed[$i] === '(') {
+            if ('(' === $compressed[$i]) {
                 [$numChars, $repeat, $markerLength] = $this->getMarker(substr($compressed, $i));
                 $chunk = substr($compressed, $i + $markerLength, $numChars);
                 $decompressedLength += $repeat * ($nested ? $this->getDecompressedLength($chunk, true) : $numChars);
                 $i += $markerLength + $numChars;
             } else {
-                $decompressedLength += 1;
-                $i += 1;
+                ++$decompressedLength;
+                ++$i;
             }
         }
 

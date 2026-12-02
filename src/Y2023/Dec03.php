@@ -1,9 +1,15 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2023;
 
 use AoC\Solver;
 
 use function AoC\stringToStrings;
+use function count;
+use function sprintf;
+use function strlen;
+
+use const PREG_OFFSET_CAPTURE;
 
 class Dec03 implements Solver
 {
@@ -37,7 +43,7 @@ class Dec03 implements Solver
     {
         $possibleGears = [];
         $lines = stringToStrings($input);
-        $gearKey = fn (int $x, int $y): string => sprintf('%s:%s', $x, $y);
+        $gearKey = static fn (int $x, int $y): string => sprintf('%s:%s', $x, $y);
 
         foreach ($lines as $i => $line) {
             preg_match_all('/\d+/', $line, $matches, PREG_OFFSET_CAPTURE);
@@ -68,9 +74,9 @@ class Dec03 implements Solver
         return array_reduce(
             array_filter(
                 $possibleGears,
-                fn (array $connectedNumbers): bool => 2 === count($connectedNumbers),
+                static fn (array $connectedNumbers): bool => 2 === count($connectedNumbers),
             ),
-            fn (int $carry, array $numbers): int => $carry + $numbers[0] * $numbers[1],
+            static fn (int $carry, array $numbers): int => $carry + $numbers[0] * $numbers[1],
             0,
         );
     }

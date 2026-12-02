@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2017;
 
 use AoC\UsesActualInput;
@@ -33,12 +34,12 @@ class Dec04Test extends TestCase
     #[Group('actual-input')]
     public function testSolvePart1WithActualInput(): void
     {
-        $this->assertSame(386, $this->solver->solvePart1($this->getActualInput(4, 2017)));
+        $this->assertSame(386, $this->solver->solvePart1($this->getActualInput(4, 2_017)));
     }
 
     #[Group('actual-input')]
     public function testSolvePart2WithActualInput(): void
     {
-        $this->assertSame(208, $this->solver->solvePart2($this->getActualInput(4, 2017)));
+        $this->assertSame(208, $this->solver->solvePart2($this->getActualInput(4, 2_017)));
     }
 }

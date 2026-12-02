@@ -1,15 +1,19 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
 
 use function AoC\reverseTriangular;
+use function array_slice;
+use function count;
 
 class Dec17 implements Solver
 {
     private function parseInput(string $input): array
     {
         preg_match('/x=(-?\d+)..(-?\d+), y=(-?\d+)..(-?\d+)/', $input, $match);
+
         return array_slice(array_map(intval(...), $match), 1);
     }
 
@@ -17,8 +21,8 @@ class Dec17 implements Solver
     {
         $hits = [];
 
-        for ($vX = reverseTriangular($x1); $vX <= $x2; $vX++) {
-            for ($vY = $y1; $vY < -$y1; $vY++) {
+        for ($vX = reverseTriangular($x1); $vX <= $x2; ++$vX) {
+            for ($vY = $y1; $vY < -$y1; ++$vY) {
                 $velocity = [
                     'x' => $vX,
                     'y' => $vY,
@@ -32,11 +36,11 @@ class Dec17 implements Solver
                     $x += $velocity['x'];
                     $y += $velocity['y'];
 
-                    if ($velocity['x'] !== 0) {
-                        $velocity['x'] -= 1;
+                    if (0 !== $velocity['x']) {
+                        --$velocity['x'];
                     }
 
-                    $velocity['y'] -= 1;
+                    --$velocity['y'];
 
                     if ($y > $maxY) {
                         $maxY = $y;

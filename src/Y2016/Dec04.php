@@ -1,8 +1,14 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2016;
 
 use AoC\Solver;
 use RuntimeException;
+
+use function array_slice;
+use function ord;
+
+use const PHP_EOL;
 
 class Dec04 implements Solver
 {
@@ -20,7 +26,7 @@ class Dec04 implements Solver
             }
 
             unset($chars['-']);
-            uksort($chars, fn (string $a, string $b): int => (($chars[$a] <=> $chars[$b]) * -1) ?: strcmp($a, $b));
+            uksort($chars, static fn (string $a, string $b): int => (($chars[$a] <=> $chars[$b]) * -1) ?: strcmp($a, $b));
 
             if (substr(implode('', array_keys($chars)), 0, 5) === $checksum) {
                 $realRooms[] = [$encryptedName, (int) $id];
@@ -42,7 +48,7 @@ class Dec04 implements Solver
         foreach ($this->getRealRooms(explode(PHP_EOL, $input)) as [$room, $id]) {
             $room = preg_replace_callback(
                 '/./',
-                fn (array $m): string => '-' === $m[0] ? ' ' : $letters[((ord($m[0]) - 71 + $id % 26) % 26)],
+                static fn (array $m): string => '-' === $m[0] ? ' ' : $letters[(ord($m[0]) - 71 + $id % 26) % 26],
                 $room,
             );
 

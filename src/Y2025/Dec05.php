@@ -1,13 +1,15 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2025;
 
 use AoC\Solver;
 
 use function AoC\stringToInts;
 use function AoC\stringToStrings;
+use function count;
 
 const START = 0;
-const END   = 1;
+const END = 1;
 
 class Dec05 implements Solver
 {
@@ -21,16 +23,16 @@ class Dec05 implements Solver
             $ranges[] = [(int) $start, (int) $end];
         }
 
-        usort($ranges, fn (array $a, array $b): int => $a[0] <=> $b[0]);
+        usort($ranges, static fn (array $a, array $b): int => $a[0] <=> $b[0]);
 
         $merged = [];
         $numRanges = count($ranges);
         $current = $ranges[0];
 
-        for ($i = 1; $i < $numRanges; $i++) {
+        for ($i = 1; $i < $numRanges; ++$i) {
             $range = $ranges[$i];
 
-            if ($range[START] <= $current[END] || $range[START] === $current[END] + 1) {
+            if ($range[START] <= $current[END] || $current[END] + 1 === $range[START]) {
                 $current[END] = max($current[END], $range[END]);
                 continue;
             }
@@ -78,11 +80,11 @@ class Dec05 implements Solver
 
     public function solvePart2(string $input)
     {
-        [$ranges,] = $this->parseInput($input);
+        [$ranges] = $this->parseInput($input);
 
         return array_reduce(
             $ranges,
-            fn (int $carry, array $r): int => $carry + ($r[END] - $r[START] + 1),
+            static fn (int $carry, array $r): int => $carry + ($r[END] - $r[START] + 1),
             0,
         );
     }

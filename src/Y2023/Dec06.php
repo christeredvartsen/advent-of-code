@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2023;
 
 use AoC\Solver;
@@ -10,8 +11,9 @@ class Dec06 implements Solver
     private function getRaces(string $input): array
     {
         $lines = stringToStrings($input);
+
         return array_map(
-            fn (string $time, string $record): array => [(int) $time, (int) $record],
+            static fn (string $time, string $record): array => [(int) $time, (int) $record],
             array_filter(preg_split('/\s+/', $lines[0]), is_numeric(...)),
             array_filter(preg_split('/\s+/', $lines[1]), is_numeric(...)),
         );
@@ -21,11 +23,12 @@ class Dec06 implements Solver
     {
         [$time, $record] = $race;
         $wins = 0;
-        for ($velocity = 0; $velocity < $time; $velocity++) {
+        for ($velocity = 0; $velocity < $time; ++$velocity) {
             if (($velocity * ($time - $velocity)) > $record) {
-                $wins++;
+                ++$wins;
             }
         }
+
         return $wins;
     }
 
@@ -40,10 +43,11 @@ class Dec06 implements Solver
 
     public function solvePart2(string $input)
     {
-        $races  = $this->getRaces($input);
+        $races = $this->getRaces($input);
+
         return $this->wins([
-            (int) array_reduce($races, fn (string $carry, array $race): string => $carry . $race[0], ''),
-            (int) array_reduce($races, fn (string $carry, array $race): string => $carry . $race[1], ''),
+            (int) array_reduce($races, static fn (string $carry, array $race): string => $carry.$race[0], ''),
+            (int) array_reduce($races, static fn (string $carry, array $race): string => $carry.$race[1], ''),
         ]);
     }
 }

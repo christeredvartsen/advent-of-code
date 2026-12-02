@@ -1,7 +1,13 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2016;
 
 use AoC\Solver;
+
+use function count;
+use function strlen;
+
+use const PHP_INT_MAX;
 
 class Dec05 implements Solver
 {
@@ -9,8 +15,8 @@ class Dec05 implements Solver
     {
         $password = '';
 
-        for ($i = 0; $i < PHP_INT_MAX; $i++) {
-            $hash = md5($input . $i);
+        for ($i = 0; $i < PHP_INT_MAX; ++$i) {
+            $hash = md5($input.$i);
 
             if (str_starts_with($hash, '00000')) {
                 $password .= $hash[5];
@@ -26,15 +32,15 @@ class Dec05 implements Solver
     {
         $password = [];
 
-        for ($i = 0; $i < PHP_INT_MAX; $i++) {
-            $hash = md5($input . $i);
+        for ($i = 0; $i < PHP_INT_MAX; ++$i) {
+            $hash = md5($input.$i);
             $index = (int) $hash[5];
 
             if (
-                (!str_starts_with($hash, '00000')) ||
-                !is_numeric($hash[5]) ||
-                (0 > $index || 7 < $index) ||
-                isset($password[$index])
+                (!str_starts_with($hash, '00000'))
+                || !is_numeric($hash[5])
+                || (0 > $index || 7 < $index)
+                || isset($password[$index])
             ) {
                 continue;
             }
@@ -43,6 +49,7 @@ class Dec05 implements Solver
 
             if (8 === count($password)) {
                 ksort($password);
+
                 return implode('', $password);
             }
         }

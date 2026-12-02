@@ -1,9 +1,13 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2023;
 
 use AoC\Solver;
 
 use function AoC\stringToStrings;
+use function sprintf;
+
+use const PHP_EOL;
 
 class Dec01 implements Solver
 {
@@ -13,7 +17,7 @@ class Dec01 implements Solver
 
         foreach (stringToStrings($input) as $line) {
             preg_match_all('/\d/', $line, $matches);
-            $sum += (int) ($matches[0][0] . end($matches[0]));
+            $sum += (int) ($matches[0][0].end($matches[0]));
         }
 
         return $sum;
@@ -21,7 +25,7 @@ class Dec01 implements Solver
 
     public function solvePart2(string $input)
     {
-        $digit = fn (string $digit): string => match ($digit) {
+        $digit = static fn (string $digit): string => match ($digit) {
             'one',   '1' => '1',
             'two',   '2' => '2',
             'three', '3' => '3',
@@ -38,7 +42,7 @@ class Dec01 implements Solver
         foreach (explode(PHP_EOL, $input) as $line) {
             preg_match(sprintf('/^.*?(?<digit>%s)/', $digits), $line, $first);
             preg_match(sprintf('/^.*(?<digit>%s)/', $digits), $line, $last);
-            $sum += (int) ($digit($first['digit']) . $digit($last['digit']));
+            $sum += (int) ($digit($first['digit']).$digit($last['digit']));
         }
 
         return $sum;

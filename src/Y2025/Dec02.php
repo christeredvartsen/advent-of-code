@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2025;
 
 use AoC\Solver;
@@ -11,7 +12,7 @@ class Dec02 implements Solver
     private function getRanges(string $input): array
     {
         return array_map(
-            fn (string $range): array => array_map(intval(...), explode('-', $range)),
+            static fn (string $range): array => array_map(intval(...), explode('-', $range)),
             explode(',', $input),
         );
     }
@@ -21,7 +22,7 @@ class Dec02 implements Solver
         $ranges = $this->getRanges($input);
         $sum = 0;
         foreach ($ranges as $range) {
-            for ($id = $range[0]; $id <= $range[1]; $id++) {
+            for ($id = $range[0]; $id <= $range[1]; ++$id) {
                 if (preg_match('/^(.+)\1$/', (string) $id)) {
                     $sum += $id;
                 }
@@ -36,7 +37,7 @@ class Dec02 implements Solver
         $ranges = $this->getRanges($input);
         $sum = 0;
         foreach ($ranges as $range) {
-            for ($id = $range[0]; $id <= $range[1]; $id++) {
+            for ($id = $range[0]; $id <= $range[1]; ++$id) {
                 if (preg_match('/^(.+)\1+$/', (string) $id)) {
                     $sum += $id;
                 }

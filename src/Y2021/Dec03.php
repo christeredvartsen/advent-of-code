@@ -1,9 +1,12 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
 
 use function AoC\stringToStrings;
+use function count;
+use function strlen;
 
 class Dec03 implements Solver
 {
@@ -27,7 +30,7 @@ class Dec03 implements Solver
         $len = strlen($data[0]);
         $mostCommon = [];
 
-        for ($i = 0; $i < $len; $i++) {
+        for ($i = 0; $i < $len; ++$i) {
             [$z, $o] = $this->split($data, $i);
             $mostCommon[] = count($z) > count($o) ? 0 : 1;
         }
@@ -38,7 +41,7 @@ class Dec03 implements Solver
     private function flip(string $bin): string
     {
         return implode('', array_map(
-            fn (string $b): int => '0' === $b ? 1 : 0,
+            static fn (string $b): int => '0' === $b ? 1 : 0,
             str_split($bin),
         ));
     }
@@ -47,6 +50,7 @@ class Dec03 implements Solver
     {
         $gamma = $this->getMostCommon(stringToStrings($input));
         $epsilon = $this->flip($gamma);
+
         return bindec($gamma) * bindec($epsilon);
     }
 
@@ -58,7 +62,7 @@ class Dec03 implements Solver
         $len = $input[0];
         $rest = $input;
 
-        for ($i = 0; $i < $len; $i++) {
+        for ($i = 0; $i < $len; ++$i) {
             [$z, $o] = $this->split($rest, $i);
             $rest = count($z) > count($o) ? $z : $o;
 
@@ -70,7 +74,7 @@ class Dec03 implements Solver
 
         $rest = $input;
 
-        for ($i = 0; $i < $len; $i++) {
+        for ($i = 0; $i < $len; ++$i) {
             [$z, $o] = $this->split($rest, $i);
             $rest = count($z) <= count($o) ? $z : $o;
 

@@ -1,5 +1,10 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021\Dec04;
+
+use function count;
+
+use const PHP_EOL;
 
 class Input
 {
@@ -11,7 +16,7 @@ class Input
     public function __construct(string $input)
     {
         $input = trim(str_replace(
-            ['  ', PHP_EOL . PHP_EOL],
+            ['  ', PHP_EOL.PHP_EOL],
             [' ', PHP_EOL],
             $input,
         ));
@@ -21,7 +26,7 @@ class Input
         $this->numNums = count($this->nums);
 
         $boardRows = array_map(
-            fn (string $nums): array => array_map(intval(...), explode(' ', trim($nums))),
+            static fn (string $nums): array => array_map(intval(...), explode(' ', trim($nums))),
             explode(PHP_EOL, $boards),
         );
 

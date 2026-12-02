@@ -1,7 +1,10 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2015;
 
 use AoC\Solver;
+
+use const PHP_INT_MAX;
 
 class Dec04 implements Solver
 {
@@ -9,8 +12,8 @@ class Dec04 implements Solver
     {
         $zeroes = str_repeat('0', $numZeroes);
 
-        for ($i = 1; $i < PHP_INT_MAX; $i++) {
-            if ($zeroes === substr(md5($key . $i), 0, $numZeroes)) {
+        for ($i = 1; $i < PHP_INT_MAX; ++$i) {
+            if ($zeroes === substr(md5($key.$i), 0, $numZeroes)) {
                 return $i;
             }
         }

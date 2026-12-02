@@ -1,9 +1,12 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
 
 use function AoC\stringToInts;
+use function array_slice;
+use function count;
 
 class Dec01 implements Solver
 {
@@ -21,9 +24,9 @@ class Dec01 implements Solver
     {
         $increased = 0;
 
-        for ($i = 0; $i < count($input) - $slice; $i++) {
+        for ($i = 0; $i < count($input) - $slice; ++$i) {
             if (array_sum(array_slice($input, $i, $slice)) < array_sum(array_slice($input, $i + 1, $slice))) {
-                $increased++;
+                ++$increased;
             }
         }
 

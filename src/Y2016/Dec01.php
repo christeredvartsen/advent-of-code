@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2016;
 
 use AoC\Solver;
@@ -8,8 +9,9 @@ class Dec01 implements Solver
     private function parseInput(string $input)
     {
         $turn = ['R' => 90, 'L' => -90];
+
         return array_map(
-            fn (string $instruction): array => [$turn[$instruction[0]], (int) substr($instruction, 1)],
+            static fn (string $instruction): array => [$turn[$instruction[0]], (int) substr($instruction, 1)],
             explode(', ', $input),
         );
     }
@@ -46,9 +48,9 @@ class Dec01 implements Solver
                     break;
             }
 
-            for ($i = 0; $i < $distance; $i++) {
+            for ($i = 0; $i < $distance; ++$i) {
                 $pos[$adjust[0]] += $adjust[1];
-                $current = $pos['y'] . ',' . $pos['x'];
+                $current = $pos['y'].','.$pos['x'];
                 $visited[$current] = isset($visited[$current]) ? $visited[$current] + 1 : 1;
             }
         }
@@ -59,7 +61,8 @@ class Dec01 implements Solver
     public function solvePart1(string $input)
     {
         $instructions = $this->parseInput($input);
-        [$pos,] = $this->travel($instructions);
+        [$pos] = $this->travel($instructions);
+
         return abs($pos['y']) + abs($pos['x']);
     }
 
@@ -70,6 +73,7 @@ class Dec01 implements Solver
         foreach ($visited as $coords => $num) {
             if (2 === $num) {
                 [$y, $x] = explode(',', $coords);
+
                 return abs((int) $y) + abs((int) $x);
             }
         }

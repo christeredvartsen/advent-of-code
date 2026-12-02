@@ -1,9 +1,12 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2017;
 
 use AoC\Solver;
 
 use function AoC\stringToStrings;
+
+use const PHP_INT_MIN;
 
 class Dec08 implements Solver
 {
@@ -22,9 +25,9 @@ class Dec08 implements Solver
             $registers[$check] ??= 0;
 
             $modify = match ($cond) {
-                '>'  => $registers[$check] > $value,
+                '>' => $registers[$check] > $value,
                 '>=' => $registers[$check] >= $value,
-                '<'  => $registers[$check] < $value,
+                '<' => $registers[$check] < $value,
                 '<=' => $registers[$check] <= $value,
                 '==' => $registers[$check] === $value,
                 '!=' => $registers[$check] !== $value,

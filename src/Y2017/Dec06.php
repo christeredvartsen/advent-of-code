@@ -1,7 +1,10 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2017;
 
 use AoC\Solver;
+
+use function count;
 
 class Dec06 implements Solver
 {
@@ -24,8 +27,8 @@ class Dec06 implements Solver
             $max = $banks[$maxIndex];
             $banks[$maxIndex] = 0;
 
-            for ($i = 1; $i <= $max; $i++) {
-                $banks[($maxIndex + $i) % $len] += 1;
+            for ($i = 1; $i <= $max; ++$i) {
+                ++$banks[($maxIndex + $i) % $len];
             }
 
             $state = implode('', $banks);

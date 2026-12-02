@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
@@ -13,6 +14,7 @@ class Dec07 implements Solver
     {
         $values = array_map(intval(...), explode(',', $input));
         sort($values);
+
         return $values;
     }
 
@@ -20,16 +22,18 @@ class Dec07 implements Solver
     {
         $positions = $this->parseInput($input);
         $median = (int) median($positions);
-        return array_sum(array_map(fn (int $p): int => abs($p - $median), $positions));
+
+        return array_sum(array_map(static fn (int $p): int => abs($p - $median), $positions));
     }
 
     public function solvePart2(string $input)
     {
         $positions = $this->parseInput($input);
         $avg = avg($positions);
+
         return min(
-            array_sum(array_map(fn (int $p): int => triangular(abs($p - (int) ceil($avg))), $positions)),
-            array_sum(array_map(fn (int $p): int => triangular(abs($p - (int) floor($avg))), $positions)),
+            array_sum(array_map(static fn (int $p): int => triangular(abs($p - (int) ceil($avg))), $positions)),
+            array_sum(array_map(static fn (int $p): int => triangular(abs($p - (int) floor($avg))), $positions)),
         );
     }
 }

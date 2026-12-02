@@ -1,7 +1,13 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2015;
 
 use AoC\Solver;
+
+use function count;
+use function in_array;
+
+use const PHP_EOL;
 
 class Dec09 implements Solver
 {

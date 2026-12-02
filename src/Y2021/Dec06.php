@@ -1,4 +1,5 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2021;
 
 use AoC\Solver;
@@ -29,7 +30,7 @@ class Dec06 implements Solver
         $fish = [0, 0, 0, 0, 0, 0, 0, 0, 0];
 
         foreach (array_map(intval(...), explode(',', trim($input))) as $age) {
-            $fish[$age]++;
+            ++$fish[$age];
         }
 
         return $fish;

@@ -1,9 +1,11 @@
 <?php declare(strict_types=1);
+
 namespace AoC\Y2025;
 
 use AoC\Solver;
 
 use function AoC\stringToStrings;
+use function count;
 
 class Dec07 implements Solver
 {
@@ -16,8 +18,8 @@ class Dec07 implements Solver
 
         foreach ($grid as $line) {
             foreach ($line as $x => $char) {
-                if ($char === '^' && $beams[$x] > 0) {
-                    $splitters++;
+                if ('^' === $char && $beams[$x] > 0) {
+                    ++$splitters;
                     $beams[$x - 1] += $beams[$x];
                     $beams[$x + 1] += $beams[$x];
                     $beams[$x] = 0;
