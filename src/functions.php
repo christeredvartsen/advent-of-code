@@ -21,13 +21,13 @@ function stringToInts(string $input): array
 }
 
 /**
- * Convert a multiline string to an array of strings.
+ * Convert a multiline string to an array of strings, removing empty lines and trimming each line.
  *
  * @return array<string>
  */
 function stringToStrings(string $input): array
 {
-    return array_map(trim(...), array_filter(explode(PHP_EOL, $input)));
+    return array_map(trim(...), array_values(array_filter(explode(PHP_EOL, $input))));
 }
 
 /**
